@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinay Kumar — UI/UX Designer</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100;0,9..144,300;0,9..144,400;1,9..144,100;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080808;
+      --s1: #0E0E0F;
+      --s2: #151517;
+      --s3: #1C1C1F;
+      --ink: #EDEAE2;
+      --ink2: #B8B4AA;
+      --ink3: #7A7670;
+      --ln: rgba(255, 255, 255, .07);
+      --ln2: rgba(255, 255, 255, .13);
+      --gold: #D4913A;
+      --gold2: #F0B86A;
+      --teal: #3ABFA5;
+      --ind: #8090D8;
+      --rose: #D46875;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ── CURSOR ── */
+    #cd {
+      width: 10px;
+      height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      top: -20px;
+      left: -20px;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: width .18s, height .18s, background .2s, opacity .4s;
+    }
+
+    #cr {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid rgba(212, 145, 58, .45);
+      border-radius: 50%;
+      position: fixed;
+      top: -20px;
+      left: -20px;
+      z-index: 9998;
+      pointer-events: none;
+      opacity: 0;
+      transition: border-color .25s, width .25s, height .25s, opacity .4s;
+    }
+
+    body.hl #cd {
+      width: 18px;
+      height: 18px;
+      background: var(--teal);
+    }
+
+    body.hl #cr {
+      border-color: rgba(58, 191, 165, .4);
+      width: 46px;
+      height: 46px;
+    }
+
+    /* ── FIXED SPINE ── */
+    .spine {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 64px;
+      border-right: 1px solid var(--ln);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 0;
+      z-index: 200;
+      background: var(--bg);
+    }
+
+    .spine-logo {
+      font-family: 'Fraunces', serif;
+      font-size: .85rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gold);
+      letter-spacing: .04em;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .spine-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    .sdot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink3);
+      border: none;
+      cursor: none;
+      padding: 0;
+      transition: background .3s, transform .3s;
+    }
+
+    .sdot.active {
+      background: var(--gold);
+      transform: scale(1.5);
+    }
+
+    .spine-copy {
+      font-size: .65rem;
+      font-weight: 300;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    /* ── STATUS BAR ── */
+    .topbar {
+      position: fixed;
+      top: 2rem;
+      right: 2.5rem;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .avail {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .7rem;
+      font-weight: 400;
+      letter-spacing: .1em;
+      color: var(--teal);
+      border: 1px solid rgba(58, 191, 165, .25);
+      background: rgba(58, 191, 165, .07);
+      padding: .38rem .9rem;
+      border-radius: 999px;
+    }
+
+    .adot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: .2;
+      }
+    }
+
+    .hire {
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--bg);
+      padding: .42rem 1.1rem;
+      border-radius: 3px;
+      transition: background .2s, transform .15s;
+    }
+
+    .hire:hover {
+      background: var(--gold2);
+      transform: translateY(-1px);
+    }
+
+    /* ── MAIN ── */
+    main {
+      margin-left: 64px;
+    }
+
+    /* ════════════════════════════════
+   CH1 — IDENTITY
+════════════════════════════════ */
+    #ch1 {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      grid-template-rows: auto 1fr auto;
+      padding: 5rem 5rem 3.5rem 4rem;
+      border-bottom: 1px solid var(--ln);
+      position: relative;
+      overflow: hidden;
+      column-gap: 3.5rem;
+    }
+
+    .ch1-left {
+      grid-column: 1;
+      grid-row: 1/3;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ch1-right {
+      grid-column: 2;
+      grid-row: 1/2;
+      display: flex;
+      flex-direction: column;
+      padding-top: 5rem;
+    }
+
+    /* hero photo */
+    .hero-photo-frame {
+      width: 100%;
+      max-height: 45vh;
+      aspect-ratio: 2/3;
+      background: var(--s2);
+      border: 1px solid var(--ln2);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .hero-photo-frame::after {
+      content: 'Your photo';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .72rem;
+      font-weight: 400;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      background: var(--s2);
+    }
+
+    .hero-photo-frame:has(img[src]:not([src=""]))::after {
+      display: none;
+    }
+
+    .hero-photo-cap {
+      margin-top: .75rem;
+      font-size: .62rem;
+      font-weight: 400;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      text-align: center;
+    }
+
+    /* stats row spans full width at bottom */
+    .ch1-stats {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr 1px 1fr 1px 1fr;
+      border-top: 1px solid var(--ln);
+      padding-top: 2rem;
+      grid-column: 1/3;
+      grid-row: 3;
+      margin-top: 2rem;
+    }
+
+    .ch1-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-top: 1rem;
+    }
+
+    .ch1-roles {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+
+    .ch1-role {
+      font-size: .72rem;
+      font-weight: 400;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ink3);
+    }
+
+    .ch1-role span {
+      color: var(--gold);
+    }
+
+    .ch1-idx {
+      font-family: 'Fraunces', serif;
+      font-size: .75rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ink3);
+    }
+
+    .ch1-name {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(4.2rem, 9.5vw, 10.5rem);
+      font-weight: 100;
+      line-height: .88;
+      letter-spacing: -.04em;
+      margin: auto 0 2rem;
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .ch1-name .n1 {
+      display: block;
+    }
+
+    .ch1-name .n2 {
+      display: block;
+      font-style: italic;
+      color: var(--gold);
+      padding-left: .08em;
+    }
+
+    .sdiv {
+      background: var(--ln);
+    }
+
+    .sitem {
+      padding: 0 2rem;
+    }
+
+    .sitem:first-child {
+      padding-left: 0;
+    }
+
+    .sn {
+      font-family: 'Fraunces', serif;
+      font-size: 2.6rem;
+      font-weight: 100;
+      font-style: italic;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: .3rem;
+    }
+
+    .sl {
+      font-size: .65rem;
+      font-weight: 400;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ink3);
+    }
+
+    /* ════════════════════════════════
+   CH2 — STATEMENT
+════════════════════════════════ */
+    #ch2 {
+      min-height: 55vh;
+      display: flex;
+      align-items: center;
+      padding: 5rem 5rem 5rem 4rem;
+      border-bottom: 1px solid var(--ln);
+    }
+
+    .ch2-wrap {
+      max-width: 100%;
+    }
+
+    .sec-tag {
+      font-size: .75rem;
+      font-weight: 400;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      margin-bottom: 2rem;
+    }
+
+    .sec-tag::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .stmt {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.3;
+      letter-spacing: -.02em;
+      color: var(--ink);
+    }
+
+    .stmt em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .stmt .dim {
+      color: var(--ink2);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-top: 2.8rem;
+    }
+
+    .pill {
+      font-size: .78rem;
+      font-weight: 400;
+      letter-spacing: .06em;
+      padding: .36rem 1rem;
+      border-radius: 999px;
+      border: 1px solid;
+      transition: transform .2s;
+    }
+
+    .pill:hover {
+      transform: translateY(-2px);
+    }
+
+    .pa {
+      color: var(--gold);
+      border-color: rgba(212, 145, 58, .3);
+      background: rgba(212, 145, 58, .06);
+    }
+
+    .pt {
+      color: var(--teal);
+      border-color: rgba(58, 191, 165, .3);
+      background: rgba(58, 191, 165, .06);
+    }
+
+    .pi {
+      color: var(--ind);
+      border-color: rgba(128, 144, 216, .3);
+      background: rgba(128, 144, 216, .06);
+    }
+
+    .pr {
+      color: var(--rose);
+      border-color: rgba(212, 104, 117, .3);
+      background: rgba(212, 104, 117, .06);
+    }
+
+    /* ════════════════════════════════
+   CH3 — WORK
+════════════════════════════════ */
+    #ch3 {
+      border-bottom: 1px solid var(--ln);
+    }
+
+    .ch3-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 4rem 5rem 3rem 4rem;
+      border-bottom: 1px solid var(--ln);
+    }
+
+    .ch3-count {
+      font-family: 'Fraunces', serif;
+      font-size: .85rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ink3);
+    }
+
+    .prow {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      border-bottom: 1px solid var(--ln);
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+    }
+
+    .prow:hover {
+      background: var(--s1);
+    }
+
+    .prow::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 3px;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .pw1::before {
+      background: var(--gold);
+    }
+
+    .pw2::before {
+      background: var(--teal);
+    }
+
+    .pw3::before {
+      background: var(--ind);
+    }
+
+    .prow:hover::before {
+      opacity: 1;
+    }
+
+    .pl {
+      padding: 3.5rem 3rem 3.5rem 4rem;
+      border-right: 1px solid var(--ln);
+      position: relative;
+    }
+
+    .p-bign {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Fraunces', serif;
+      font-size: 11rem;
+      font-weight: 100;
+      font-style: italic;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, .04);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .pidx {
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: .9rem;
+    }
+
+    .pname {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      font-weight: 100;
+      line-height: .95;
+      letter-spacing: -.03em;
+      margin-bottom: .9rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pname em {
+      font-style: italic;
+    }
+
+    .pw1 .pname em {
+      color: var(--gold);
+    }
+
+    .pw2 .pname em {
+      color: var(--teal);
+    }
+
+    .pw3 .pname em {
+      color: var(--ind);
+    }
+
+    .ptype {
+      font-size: .82rem;
+      font-weight: 300;
+      letter-spacing: .04em;
+      color: var(--ink3);
+      margin-bottom: 1.6rem;
+    }
+
+    .pdesc {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.9;
+      max-width: 520px;
+      margin-bottom: 1.6rem;
+    }
+
+    .pchips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+
+    .pchip {
+      font-size: .75rem;
+      font-weight: 400;
+      letter-spacing: .06em;
+      padding: .24rem .65rem;
+      border-radius: 999px;
+      border: 1px solid;
+      transition: transform .18s;
+    }
+
+    .pchip:hover {
+      transform: translateY(-1px);
+    }
+
+    .pc1 {
+      color: var(--gold);
+      border-color: rgba(212, 145, 58, .28);
+      background: rgba(212, 145, 58, .06);
+    }
+
+    .pc2 {
+      color: var(--teal);
+      border-color: rgba(58, 191, 165, .28);
+      background: rgba(58, 191, 165, .06);
+    }
+
+    .pc3 {
+      color: var(--ind);
+      border-color: rgba(128, 144, 216, .28);
+      background: rgba(128, 144, 216, .06);
+    }
+
+    .pr-side {
+      padding: 3.5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .pr-tag {
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .44rem .95rem;
+      border-radius: 3px;
+      border: 1px solid;
+      align-self: flex-start;
+    }
+
+    .pw1 .pr-tag {
+      color: var(--gold);
+      border-color: rgba(212, 145, 58, .28);
+      background: rgba(212, 145, 58, .07);
+    }
+
+    .pw2 .pr-tag {
+      color: var(--teal);
+      border-color: rgba(58, 191, 165, .28);
+      background: rgba(58, 191, 165, .07);
+    }
+
+    .pw3 .pr-tag {
+      color: var(--ind);
+      border-color: rgba(128, 144, 216, .28);
+      background: rgba(128, 144, 216, .07);
+    }
+
+    .pr-meta {
+      display: flex;
+      flex-direction: column;
+      gap: .85rem;
+    }
+
+    .pr-row {
+      display: flex;
+      flex-direction: column;
+      gap: .18rem;
+    }
+
+    .pr-lbl {
+      font-size: .62rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: .12rem;
+    }
+
+    .pr-val {
+      font-size: .95rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .pr-impact {
+      border-top: 1px solid var(--ln);
+      padding-top: 1.2rem;
+    }
+
+    .pr-itxt {
+      font-size: .88rem;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    .pr-casestudy {
+      border-top: 1px solid var(--ln);
+      padding-top: 1.2rem;
+    }
+
+    .cs-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1.5px solid rgba(212, 145, 58, .35);
+      background: rgba(212, 145, 58, .07);
+      padding: .55rem 1.1rem;
+      border-radius: 3px;
+      transition: background .2s, border-color .2s, transform .2s, gap .2s;
+    }
+
+    .cs-link:hover {
+      background: rgba(212, 145, 58, .15);
+      border-color: rgba(212, 145, 58, .6);
+      transform: translateY(-2px);
+      gap: .75rem;
+    }
+
+    /* ════════════════════════════════
+   MARQUEE
+════════════════════════════════ */
+    .mq {
+      border-top: 1px solid var(--ln);
+      border-bottom: 1px solid var(--ln);
+      overflow: hidden;
+      padding: 1.2rem 0;
+      background: var(--s2);
+    }
+
+    .mq-track {
+      display: flex;
+      gap: 0;
+      animation: mqscroll 28s linear infinite;
+      white-space: nowrap;
+      width: max-content;
+    }
+
+    .mq-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes mqscroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .mi {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ink2);
+      padding: 0 2.5rem;
+      letter-spacing: .02em;
+    }
+
+    .mdot {
+      color: var(--gold);
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    /* ════════════════════════════════
+   CH4 — SKILLS
+════════════════════════════════ */
+    #ch4 {
+      padding: 5rem 5rem 5rem 4rem;
+      border-bottom: 1px solid var(--ln);
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .side-title {
+      font-family: 'Fraunces', serif;
+      font-size: 2.5rem;
+      font-weight: 100;
+      font-style: italic;
+      line-height: 1.1;
+      letter-spacing: -.03em;
+      margin-top: 1.2rem;
+    }
+
+    .sk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem 5rem;
+    }
+
+    .sk-col h4 {
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: .9rem;
+      padding-bottom: .6rem;
+      border-bottom: 1px solid;
+    }
+
+    .sk-ux h4 {
+      color: var(--teal);
+      border-color: rgba(58, 191, 165, .25);
+    }
+
+    .sk-ui h4 {
+      color: var(--ind);
+      border-color: rgba(128, 144, 216, .25);
+    }
+
+    .sk-col ul {
+      list-style: none;
+    }
+
+    .sk-col li {
+      font-size: .95rem;
+      font-weight: 300;
+      color: var(--ink);
+      padding: .3rem 0;
+      border-bottom: 1px solid var(--ln);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      transition: color .18s, padding-left .2s;
+    }
+
+    .sk-col li::before {
+      content: '';
+      width: 0;
+      height: 1px;
+      background: currentColor;
+      transition: width .2s;
+      flex-shrink: 0;
+    }
+
+    .sk-col li:hover {
+      color: var(--ink);
+      padding-left: .3rem;
+    }
+
+    .sk-col li:hover::before {
+      width: 10px;
+    }
+
+    .tools-head {
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .9rem;
+      padding-bottom: .6rem;
+      border-bottom: 1px solid rgba(212, 145, 58, .25);
+    }
+
+    .tools-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: .5rem;
+    }
+
+    .tc {
+      font-size: .8rem;
+      font-weight: 400;
+      letter-spacing: .07em;
+      padding: .34rem .88rem;
+      border-radius: 999px;
+      border: 1px solid var(--ln2);
+      color: var(--ink);
+      background: var(--s2);
+      transition: color .2s, border-color .2s, background .2s, transform .2s;
+    }
+
+    .tc:hover {
+      color: var(--gold);
+      border-color: rgba(212, 145, 58, .45);
+      background: rgba(212, 145, 58, .08);
+      transform: translateY(-2px);
+    }
+
+    /* ════════════════════════════════
+   CH5 — EXPERIENCE
+════════════════════════════════ */
+    #ch5 {
+      padding: 5rem 5rem 5rem 4rem;
+      border-bottom: 1px solid var(--ln);
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .exp-rows {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exp-r {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 3rem;
+      padding: 2.2rem 0;
+      transition: padding-left .25s;
+    }
+
+  
+    .exp-r:hover {
+      padding-left: .5rem;
+    }
+
+    .exp-when {
+      font-size: .75rem;
+      font-weight: 400;
+      letter-spacing: .06em;
+      color: var(--ink3);
+      line-height: 1.7;
+      padding-top: .15rem;
+    }
+
+    .exp-badge {
+      display: inline-block;
+      margin-top: .45rem;
+      font-size: .62rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      border: 1px solid rgba(58, 191, 165, .25);
+      background: rgba(58, 191, 165, .07);
+      padding: .18rem .55rem;
+      border-radius: 3px;
+    }
+
+    .exp-role {
+      font-family: 'Fraunces', serif;
+      font-size: 1.55rem;
+      font-weight: 300;
+      color: var(--ink);
+      margin-bottom: .22rem;
+    }
+
+    .exp-co {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .6rem;
+    }
+
+    .exp-p {
+      font-size: .92rem;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.85;
+    }
+
+    /* ════════════════════════════════
+   CH6 — CONTACT
+════════════════════════════════ */
+    #ch6 {
+      padding: 6rem 5rem 6rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 6rem;
+      align-items: end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #ch6::before {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -80px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 145, 58, .06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .c6-left {
+      position: relative;
+      z-index: 1;
+    }
+
+    .c6-hed {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3.2rem, 7vw, 6.5rem);
+      font-weight: 100;
+      line-height: .92;
+      letter-spacing: -.04em;
+      margin-bottom: 2.5rem;
+    }
+
+    .c6-hed em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .c6-note {
+      font-size: .95rem;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.88;
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+    }
+
+    .c6-cta {
+      display: inline-block;
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--bg);
+      padding: .88rem 2rem;
+      border-radius: 3px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s, box-shadow .25s;
+    }
+
+    .c6-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold2);
+      transform: translateX(-101%);
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .c6-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(212, 145, 58, .28);
+    }
+
+    .c6-cta:hover::before {
+      transform: none;
+    }
+
+    .c6-cta span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .c6-langs {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .lch {
+      font-size: .68rem;
+      font-weight: 400;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      border: 1px solid var(--ln2);
+      padding: .3rem .75rem;
+      border-radius: 999px;
+      transition: all .2s;
+    }
+
+    .lch:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .c6-right {
+      position: relative;
+      z-index: 1;
+    }
+
+    .clist {
+      list-style: none;
+    }
+
+    .clist li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--ln);
+      transition: padding-left .22s;
+    }
+
+    .clist li:hover {
+      padding-left: .4rem;
+    }
+
+    .clbl {
+      font-size: .62rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--ink3);
+    }
+
+    .cval {
+      font-size: .95rem;
+      font-weight: 400;
+      color: var(--ink);
+      transition: color .2s;
+    }
+
+    a.cval:hover {
+      color: var(--gold);
+    }
+
+    .opill {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .07em;
+      color: var(--teal);
+      border: 1px solid rgba(58, 191, 165, .28);
+      background: rgba(58, 191, 165, .07);
+      padding: .3rem .8rem;
+      border-radius: 999px;
+    }
+
+    .opill::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      animation: blink 2s infinite;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5rem 1.5rem 4rem;
+      border-top: 1px solid var(--ln);
+    }
+
+    .ft {
+      font-size: .65rem;
+      font-weight: 300;
+      letter-spacing: .1em;
+      color: var(--ink3);
+    }
+
+    .ft b {
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px) {
+      main {
+        margin-left: 0;
+      }
+
+      .spine {
+        display: none;
+      }
+
+      .topbar {
+        top: 1rem;
+        right: 1rem;
+      }
+
+      #ch1,
+      #ch2,
+      .ch3-head,
+      #ch4,
+      #ch5,
+      #ch6,
+      footer {
+        padding-left: 1.8rem;
+        padding-right: 1.8rem;
+      }
+
+      .pl {
+        padding-left: 1.8rem;
+        padding-right: 1.5rem;
+      }
+
+      .pr-side {
+        padding: 2rem 1.5rem;
+      }
+
+      #ch4,
+      #ch5 {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      #ch6 {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .c6-right {
+        display: none;
+      }
+
+      .prow {
+        grid-template-columns: 1fr;
+      }
+
+      .pr-side {
+        border-top: 1px solid var(--ln);
+        border-left: none;
+      }
+
+      .ch1-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+
+      .sdiv {
+        display: none;
+      }
+
+      .sk-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      footer {
+        padding: 1.2rem 1.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="cd"></div>
+  <div id="cr"></div>
+
+  <!-- SPINE -->
+  <div class="spine">
+    <span class="spine-logo">VK</span>
+    <nav class="spine-nav" id="snav">
+      <button class="sdot active" data-i="0" title="Identity"></button>
+      <button class="sdot" data-i="1" title="About"></button>
+      <button class="sdot" data-i="2" title="Work"></button>
+      <button class="sdot" data-i="3" title="Skills"></button>
+      <button class="sdot" data-i="4" title="Experience"></button>
+      <button class="sdot" data-i="5" title="Contact"></button>
+    </nav>
+    <span class="spine-copy">© 2026</span>
+  </div>
+
+  <!-- TOP STATUS -->
+  <div class="topbar">
+    <div class="avail"><span class="adot"></span>Available</div>
+    <a href="mailto:vinaykumarbollampalli1119@gmail.com"
+      class="hire">Hire Me ↗</a>
+  </div>
+
+  <main>
+
+    <!-- ── CH1: IDENTITY ── -->
+    <section id="ch1">
+
+      <!-- LEFT: name + meta -->
+      <div class="ch1-left">
+        <div class="ch1-top">
+          <div class="ch1-roles">
+            <span class="ch1-role">UI/UX Designer <span>&</span> Product Designer</span>
+            <span class="ch1-role">Hyderabad, India</span>
+          </div>
+          <span class="ch1-idx">001 / 006</span>
+        </div>
+        <h1 class="ch1-name">
+          <span class="n2">Vinay Kumar</span>
+          <span class="n1">Bollampalli</span>
+        </h1>
+      </div>
+
+      <!-- RIGHT: photo -->
+      <div class="ch1-right">
+        <div class="hero-photo-frame">
+      
+          <img src="./Vinay.png" alt="Vinay Kumar — UI/UX Designer" />
+        </div>
+        <span class="hero-photo-cap">Vinay Kumar</span>
+      </div>
+
+      <!-- STATS: full-width bottom row -->
+      <div class="ch1-stats">
+        <div class="sitem">
+          <div class="sn">3+</div>
+          <div class="sl">Years Experience</div>
+        </div>
+        <div class="sdiv"></div>
+        <div class="sitem">
+          <div class="sn">200K+</div>
+          <div class="sl">App Users</div>
+        </div>
+        <div class="sdiv"></div>
+        <div class="sitem">
+          <div class="sn">140+</div>
+          <div class="sl">Screens Designed</div>
+        </div>
+        <div class="sdiv"></div>
+        <div class="sitem">
+          <div class="sn">3</div>
+          <div class="sl">Global Clients</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── CH2: STATEMENT ── -->
+    <section id="ch2">
+      <div class="ch2-wrap">
+        <div class="sec-tag">002 — About</div>
+        <p class="stmt">
+          I design products that make <em>complex things feel effortless</em> —
+          <span class="dim">3+ years in EdTech and Healthcare, where simplicity
+            isn't a nice-to-have, it's the whole job. I work the full loop: sitting
+            with users, mapping their problems, then shipping interfaces that
+            actually solve them.</span>
+        </p>
+        <div class="pills">
+          <span class="pill pa">EdTech</span>
+          <span class="pill pt">Healthcare</span>
+          <span class="pill pi">Patient Experience</span>
+          <span class="pill pr">Design Systems</span>
+          <span class="pill pt">Mobile Apps</span>
+          <span class="pill pa">India · US · UAE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CH3: WORK ── -->
+    <section id="ch3">
+      <div class="ch3-head">
+        <div class="sec-tag">003 — Selected Work</div>
+        <span class="ch3-count">3 projects · 2022 – present</span>
+      </div>
+
+      <!-- P1 -->
+      <div class="prow pw1">
+        <div class="pl">
+          <div class="p-bign" aria-hidden="true">01</div>
+          <div class="pidx">Project 01 · EdTech · Mobile</div>
+          <h2 class="pname"><em>Edmatix</em></h2>
+          <p class="ptype">Education Management System · 200K+ Users · Play Store &amp; App Store</p>
+          <p class="pdesc">A client with 150+ schools told us our app was harder to use than a competitor's — despite
+            having more features. I had 30 days to fix it. Talked to users, found where they were stuck, simplified
+            navigation across 7 modules, redesigned 40+ screens, and built a new design system from scratch. Same
+            improvements rolled to all existing clients.</p>
+          <div class="pchips">
+            <span class="pchip pc1">Figma</span>
+            <span class="pchip pc1">Design System</span>
+            <span class="pchip pc1">User Research</span>
+            <span class="pchip pc1">Mobile</span>
+            <span class="pchip pc1">Usability Testing</span>
+          </div>
+        </div>
+        <div class="pr-side">
+          <span class="pr-tag">EdTech · Mobile</span>
+          <div class="pr-meta">
+            <div class="pr-row"><span class="pr-lbl">Scale</span><span class="pr-val">200K+ users · 150+ schools</span>
+            </div>
+            <div class="pr-row"><span class="pr-lbl">Team</span><span class="pr-val">20 people</span></div>
+            <div class="pr-row"><span class="pr-lbl">Platform</span><span class="pr-val">iOS · Android</span></div>
+          </div>
+          <div class="pr-impact">
+            <div class="pr-lbl" style="margin-bottom:.5rem;">Impact</div>
+            <div class="pr-itxt">Client onboarded in 30 days · Rolled to all existing clients · Live on Play Store &amp;
+              App Store</div>
+          </div>
+          <div class="pr-casestudy">
+            <div class="pr-lbl" style="margin-bottom:.6rem;">Case Study</div>
+         
+            <a href="https://www.figma.com/proto/zggQhvi2tpDC5O1kNiG75o/Edmatix-UX-Case-Study?node-id=0-1&t=U2T1y5Mj0mpjhXUm-1" class="cs-link" target="_blank" rel="noopener">
+              <span>View Case Study</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4.5M9.5 2.5V7.5" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- P2 -->
+      <div class="prow pw2">
+        <div class="pl">
+          <div class="p-bign" aria-hidden="true">02</div>
+          <div class="pidx">Project 02 · Healthcare · USA</div>
+          <h2 class="pname"><em>Cooper Surgical</em></h2>
+          <p class="ptype">Patient-Centered Healthcare Platform · California, USA</p>
+          <p class="pdesc">Donor management platform where donors handle profiles, programs, and appointments in one
+            place. 20+ screens designed for clarity under anxiety. I also built the interface using Power Pages, HTML,
+            CSS, and Bootstrap — and set up automated email notifications via Power Automate across a 50+ distributed
+            team.</p>
+          <div class="pchips">
+            <span class="pchip pc2">Power Pages</span>
+            <span class="pchip pc2">Bootstrap 5</span>
+            <span class="pchip pc2">Power Automate</span>
+            <span class="pchip pc2">Figma</span>
+            <span class="pchip pc2">HTML / CSS</span>
+          </div>
+        </div>
+        <div class="pr-side">
+          <span class="pr-tag">Healthcare · USA</span>
+          <div class="pr-meta">
+            <div class="pr-row"><span class="pr-lbl">Client</span><span class="pr-val">California, USA</span></div>
+            <div class="pr-row"><span class="pr-lbl">Team</span><span class="pr-val">50+ distributed</span></div>
+            <div class="pr-row"><span class="pr-lbl">Platform</span><span class="pr-val">Web · Mobile</span></div>
+          </div>
+          <div class="pr-impact">
+            <div class="pr-lbl" style="margin-bottom:.5rem;">Impact</div>
+            <div class="pr-itxt">Live product · Patients self-serve without calling the clinic</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P3 -->
+      <div class="prow pw3">
+        <div class="pl">
+          <div class="p-bign" aria-hidden="true">03</div>
+          <div class="pidx">Project 03 · Healthcare · UAE</div>
+          <h2 class="pname"><em>Mubadala</em></h2>
+          <p class="ptype">Digital Patient Engagement · UAE's largest hospital group</p>
+          <p class="pdesc">100+ screens for a patient portal — booking appointments, viewing results, e-check-in,
+            medication refill, health records, medical reports and 9+ more. Every flow was designed to be as short and
+            clear as possible for someone who may be stressed. All 15+ features are live today across a 50+ distributed
+            team.</p>
+          <div class="pchips">
+            <span class="pchip pc3">Figma</span>
+            <span class="pchip pc3">100+ Screens</span>
+            <span class="pchip pc3">Healthcare UX</span>
+            <span class="pchip pc3">User Flows</span>
+            <span class="pchip pc3">UAE Client</span>
+          </div>
+        </div>
+        <div class="pr-side">
+          <span class="pr-tag">Healthcare · UAE</span>
+          <div class="pr-meta">
+            <div class="pr-row"><span class="pr-lbl">Client</span><span class="pr-val">UAE — largest hospital
+                group</span></div>
+            <div class="pr-row"><span class="pr-lbl">Team</span><span class="pr-val">50+ distributed</span></div>
+            <div class="pr-row"><span class="pr-lbl">Platform</span><span class="pr-val">Web App</span></div>
+          </div>
+          <div class="pr-impact">
+            <div class="pr-lbl" style="margin-bottom:.5rem;">Impact</div>
+            <div class="pr-itxt">All 15+ features live · Used regularly across the portal</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MARQUEE ── -->
+    <div class="mq" aria-hidden="true">
+      <div class="mq-track">
+        <span class="mi">UI/UX Design <span class="mdot">·</span></span>
+        <span class="mi">Product Thinking <span class="mdot">·</span></span>
+        <span class="mi">EdTech <span class="mdot">·</span></span>
+        <span class="mi">Healthcare <span class="mdot">·</span></span>
+        <span class="mi">User Research <span class="mdot">·</span></span>
+        <span class="mi">Design Systems <span class="mdot">·</span></span>
+        <span class="mi">200K+ Users <span class="mdot">·</span></span>
+        <span class="mi">India · US · UAE <span class="mdot">·</span></span>
+        <span class="mi">Figma <span class="mdot">·</span></span>
+        <span class="mi">Front-End Build <span class="mdot">·</span></span>
+        <span class="mi">UI/UX Design <span class="mdot">·</span></span>
+        <span class="mi">Product Thinking <span class="mdot">·</span></span>
+        <span class="mi">EdTech <span class="mdot">·</span></span>
+        <span class="mi">Healthcare <span class="mdot">·</span></span>
+        <span class="mi">User Research <span class="mdot">·</span></span>
+        <span class="mi">Design Systems <span class="mdot">·</span></span>
+        <span class="mi">200K+ Users <span class="mdot">·</span></span>
+        <span class="mi">India · US · UAE <span class="mdot">·</span></span>
+        <span class="mi">Figma <span class="mdot">·</span></span>
+        <span class="mi">Front-End Build <span class="mdot">·</span></span>
+      </div>
+    </div>
+
+    <!-- ── CH4: SKILLS ── -->
+    <section id="ch4">
+      <div>
+        <div class="sec-tag">004 — Skills</div>
+        <h2 class="side-title">How I<br>think &amp;<br>build</h2>
+      </div>
+      <div>
+        <div class="sk-grid">
+          <div class="sk-col sk-ux">
+            <h4>UX</h4>
+            <ul>
+              <li>User Research</li>
+              <li>Wireframing</li>
+              <li>Prototyping</li>
+              <li>Information Architecture</li>
+              <li>User Flows</li>
+              <li>Usability Testing</li>
+              <li>Interaction Design</li>
+            </ul>
+          </div>
+          <div class="sk-col sk-ui">
+            <h4>UI</h4>
+            <ul>
+              <li>Visual Design</li>
+              <li>Hi-Fi Mockups</li>
+              <li>Responsive Design</li>
+              <li>Mobile-First</li>
+              <li>Design Systems</li>
+              <li>Component Libraries</li>
+              <li>Accessibility (WCAG)</li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top:3rem;">
+          <div class="tools-head">Tools &amp; Tech</div>
+          <div class="tools-cloud">
+            <span class="tc">Figma</span><span class="tc">Adobe XD</span>
+            <span class="tc">Illustrator</span><span class="tc">Photoshop</span>
+            <span class="tc">HTML</span><span class="tc">CSS</span>
+            <span class="tc">Bootstrap 5</span><span class="tc">Power Pages</span>
+            <span class="tc">Power Automate</span><span class="tc">ChatGPT</span>
+            <span class="tc">Claude AI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CH5: EXPERIENCE ── -->
+    <section id="ch5">
+      <div>
+        <div class="sec-tag">005 — Experience</div>
+        <h2 class="side-title">Where<br>I've<br>worked</h2>
+      </div>
+      <div class="exp-rows">
+        <div class="exp-r">
+          <div>
+            <div class="exp-when">Sep 2022 – Present</div>
+            <span class="exp-badge">3+ yrs</span>
+          </div>
+          <div>
+            <h3 class="exp-role">UI/UX &amp; Product Designer</h3>
+            <p class="exp-co">Mazik Tech Solutions · Hyderabad</p>
+            <p class="exp-p">End-to-end design for EdTech and Healthcare clients — user research, wireframes,
+              high-fidelity design, and front-end build. Delivered for clients in India, US, and UAE. Teams of 20–50+.
+            </p>
+          </div>
+        </div>
+ 
+      </div>
+    </section>
+
+    <!-- ── CH6: CONTACT ── -->
+    <section id="ch6">
+      <div class="c6-left">
+        <div class="sec-tag">006 — Contact</div>
+        <h2 class="c6-hed">Let's build something <em>great.</em></h2>
+        <p class="c6-note">Open to full-time, contract, and freelance roles. If you're building a product that needs to
+          be both functional and beautiful — let's talk.</p>
+        <a  href="mailto:vinaykumarbollampalli1119@gmail.com"
+          class="c6-cta"><span>Send an Email ↗</span></a>
+        <div class="c6-langs">
+          <span class="lch">English</span>
+          <span class="lch">Hindi</span>
+          <span class="lch">Telugu</span>
+        </div>
+      </div>
+      <div class="c6-right">
+        <ul class="clist">
+          <li><span class="clbl">Email</span><a
+              href="mailto:vinaykumarbollampalli1119@gmail.com"
+              class="cval"><span class="__cf_email__"
+                >vinaykumarbollampalli1119@gmail.com</span></a>
+          </li>
+          <li><span class="clbl">Phone</span><a href="tel:+918919526342" class="cval">+91 891-952-6342</a></li>
+          <li><span class="clbl">Location</span><span class="cval">Hyderabad, India</span></li>
+          <li><span class="clbl">Status</span><span class="opill">Open to Work</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span class="ft">© 2026 <b>Vinay Kumar Bollampalli</b></span>
+      <span class="ft">UI/UX Designer · Hyderabad</span>
+    </footer>
+    <script>
+      /* ── CURSOR ── */
+      (function () {
+        var dot = document.getElementById('cd');
+        var ring = document.getElementById('cr');
+        if (!dot || !ring) return;
+        var mx = 0, my = 0, rx = 0, ry = 0, active = false;
+
+        document.addEventListener('mousemove', function (e) {
+          mx = e.clientX;
+          my = e.clientY;
+          if (!active) {
+            dot.style.opacity = '1';
+            ring.style.opacity = '1';
+            active = true;
+          }
+          dot.style.left = (mx - 5) + 'px';
+          dot.style.top = (my - 5) + 'px';
+        });
+
+        (function loop() {
+          rx += (mx - rx) * 0.12;
+          ry += (my - ry) * 0.12;
+          ring.style.left = (rx - 18) + 'px';
+          ring.style.top = (ry - 18) + 'px';
+          requestAnimationFrame(loop);
+        })();
+
+        document.querySelectorAll('a, button, .prow, .pill, .pchip, .tc, .lch, .sdot').forEach(function (el) {
+          el.addEventListener('mouseenter', function () { document.body.classList.add('hl'); });
+          el.addEventListener('mouseleave', function () { document.body.classList.remove('hl'); });
+        });
+      })();
+
+      /* ── SPINE DOTS ── */
+      var sids = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6'];
+      var sdots = Array.from(document.querySelectorAll('.sdot'));
+      sdots.forEach(function (d, i) {
+        d.addEventListener('click', function () {
+          var el = document.getElementById(sids[i]);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+      var sio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            var i = sids.indexOf(e.target.id);
+            if (i > -1) sdots.forEach(function (d, j) { d.classList.toggle('active', i === j); });
+          }
+        });
+      }, { threshold: 0.35 });
+      sids.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) sio.observe(el);
+      });
+    </script>
+  </main>
+</body>
+
+</html>
